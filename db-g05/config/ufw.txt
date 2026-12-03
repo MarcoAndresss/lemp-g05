@@ -1,0 +1,13 @@
+Transcripción de la captura del 02/12/2026 (no es una consulta actual).
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+
+To          Action    From
+22/tcp      ALLOW IN  172.17.138.0/24
+22/tcp      ALLOW IN  172.17.36.108
+3306/tcp    ALLOW IN  172.17.138.139
+
+UFW habilitado al arranque según la captura.
+La excepción SSH 172.17.36.108 requiere confirmación del docente.
+Actualmente hay timeout SSH; verificar red y origen antes de cambiar reglas.

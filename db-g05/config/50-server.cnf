@@ -1,0 +1,4 @@
+# Fragmento de configuración objetivo; no es una copia del servidor.
+# Integrar en la sección correspondiente sin reemplazar el archivo original.
+[mysqld]
+bind-address = 172.17.138.144
