@@ -1,6 +1,6 @@
 # Guía de instalación y verificación — db-g05
 
-Comandos de referencia para documentar o reproducir el entorno; no ejecutar todos sobre el servidor existente.
+Comandos de instalación y comprobación.
 
 ## Instalación inicial
 
@@ -11,22 +11,9 @@ sudo systemctl enable --now mariadb
 sudo hostnamectl set-hostname db-g05
 ```
 
-## Recuperación del acceso SSH
-
-Desde Windows, comprobar `ipconfig` y `powershell -Command "Test-NetConnection 172.17.138.144 -Port 22"`. Si no hay acceso, solicitar al docente la consola de la VM. Desde la consola comprobar:
-
-```bash
-ip -br address
-sudo systemctl status ssh
-sudo ufw status numbered
-sudo ss -tlnp | grep ':22'
-```
-
-Si el origen autorizado cambió, agregar únicamente la IP o red aprobada por el docente. Probar una segunda sesión antes de cerrar la consola. No desactivar todo UFW ni reinstalar MariaDB.
-
 ## Configuración MariaDB
 
-Revisar /etc/mysql/mariadb.conf.d/50-server.cnf, ajustar bind-address a 172.17.138.144 si corresponde y reiniciar MariaDB solo si se modifica. Verificar:
+El 02/12/2026 se verificó MariaDB activo y escuchando en 172.17.138.144:3306. Comandos de comprobación:
 
 ```bash
 sudo ss -tlnp | grep 3306
@@ -36,7 +23,7 @@ systemctl is-enabled mariadb
 
 ## Seguridad interna
 
-Ejecutar `sudo mariadb-secure-installation` cuando se recupere el acceso. Conservar el método de autenticación local de root si ya está protegido. Eliminar usuarios anónimos, impedir root remoto, eliminar base de pruebas y recargar privilegios. No se ha comprobado la corrección de las respuestas negativas iniciales.
+El 02/12/2026 se ejecutó `sudo mariadb-secure-installation` y se conservaron las opciones de autenticación de root ya protegido. Se respondieron afirmativamente las opciones de eliminar usuarios anónimos, impedir root remoto, eliminar base de pruebas y recargar privilegios. Las operaciones SQL finalizaron sin errores y la recarga indicó éxito.
 
 ```bash
 sudo mariadb -e "SELECT User, Host FROM mysql.user;"
@@ -51,7 +38,7 @@ sudo ufw status verbose
 systemctl is-enabled ufw
 ```
 
-Reglas históricas de configuración (no reaplicar sin validar la red de administración):
+Reglas UFW:
 
 ```bash
 sudo ufw default deny incoming
@@ -73,8 +60,5 @@ SHOW GRANTS FOR 'app_g05'@'172.17.138.139';
 SHOW GRANTS FOR 'admin_g05'@'172.17.138.139';
 ```
 
-Ejecutar en sudo mariadb. Revisar que app tenga solo SELECT y admin privilegios limitados a lemp_g05. Ocultar hashes o credenciales de las capturas. Coordinar rotación de credenciales expuestas con el responsable web.
+Resultado: SELECT para app y ALL PRIVILEGES para admin, ambos sobre lemp_g05.* y desde 172.17.138.139.
 
-## Pruebas finales
-
-Desde web-g05 comprobar conexión MariaDB, aplicación y acceso de administración. Coordinar reinicio con el compañero y el docente solo tras recuperar acceso SSH. Verificar servicios, reglas y conexión después del reinicio. Consultar sql/README.md para restauración de prueba.

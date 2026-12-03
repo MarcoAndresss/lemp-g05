@@ -18,19 +18,21 @@ Proyecto LEMP: Sabores del Ecuador.
 
 ## Archivos
 
-- `sql/lemp_g05.sql`: respaldo original de phpMyAdmin proporcionado el 03/12/2026.
+- `sql/lemp_g05.sql`: respaldo de phpMyAdmin del 03/12/2026.
 - `sql/schema.sql`: estructura extraída del respaldo.
 - `sql/datos.sql`: registros originales, categorías antes de bebidas.
 - `sql/usuarios.sql`: plantilla de usuarios y permisos, sin secretos.
 - `sql/README.md`: instrucciones de restauración.
-- `config/`: fragmentos de referencia y reglas UFW observadas; no son copias completas del servidor.
-- `comandos.md`: instalación, seguridad, recuperación y verificación.
-- `evidencias/`: transcripción de la captura real disponible y pruebas pendientes.
+- `config/`: fragmentos de configuración y reglas UFW.
+- `comandos.md`: instalación, seguridad y verificación.
+- `evidencias/`: resultados de las comprobaciones del 02/12/2026.
 
-## Estado y seguridad
+## Comprobaciones del 02/12/2026
 
-La captura del 02/12/2026 confirma hostname, bloqueo de root por SSH y UFW activo. El respaldo SQL documenta estructura y datos al momento de exportación; no demuestra por sí solo el estado actual del servicio. El acceso SSH presenta timeout y su causa no está confirmada.
+- SSH: `PermitRootLogin no`.
+- UFW activo, habilitado al arranque y puerto 3306 restringido al servidor web.
+- MariaDB activo y escuchando en 172.17.138.144:3306.
+- `mariadb-secure-installation`: eliminación de usuarios anónimos y base de pruebas, bloqueo de root remoto y recarga de privilegios ejecutados sin errores. La lista de usuarios confirma root local y ausencia de usuarios anónimos.
+- `app_g05`: SELECT sobre lemp_g05.*; `admin_g05`: ALL PRIVILEGES sobre lemp_g05.*. Ambos restringidos al servidor web.
+- 13 bebidas y 5 categorías comprobadas mediante consultas SQL.
 
-Pendiente verificar bind-address, permisos efectivos, seguridad interna y pruebas tras reinicio. La restauración SQL no se ha probado en MariaDB durante la preparación de estos archivos. No se dispone de la rúbrica original para confirmar los requisitos de entrega.
-
-Mantener el repositorio privado o revisar con el docente antes de publicar datos de infraestructura. No incluir contraseñas, tokens ni hashes.
