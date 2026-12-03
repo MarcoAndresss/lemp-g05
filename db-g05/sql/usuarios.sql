@@ -1,0 +1,8 @@
+-- PLANTILLA DOCUMENTAL: no es un volcado de usuarios existentes.
+-- Comprobar primero usuarios y privilegios efectivos.
+-- Descomentar solo para una instalación nueva y sustituir las claves
+-- localmente, fuera de Git. No ejecutar sobre el servidor en producción.
+-- CREATE USER 'app_g05'@'172.17.138.139' IDENTIFIED BY 'REEMPLAZAR_LOCALMENTE';
+-- GRANT SELECT ON lemp_g05.* TO 'app_g05'@'172.17.138.139';
+-- CREATE USER 'admin_g05'@'172.17.138.139' IDENTIFIED BY 'REEMPLAZAR_LOCALMENTE';
+-- GRANT ALL PRIVILEGES ON lemp_g05.* TO 'admin_g05'@'172.17.138.139';
