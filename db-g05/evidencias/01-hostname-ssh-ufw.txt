@@ -1,0 +1,18 @@
+Transcripción de resultados visibles en la captura del 02/12/2026; no es una ejecución nueva.
+
+hostname
+db-g05
+
+sudo sshd -T | grep permitrootlogin
+permitrootlogin no
+
+sudo ufw status verbose
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+
+22/tcp    ALLOW IN    172.17.138.0/24
+22/tcp    ALLOW IN    172.17.36.108
+3306/tcp  ALLOW IN    172.17.138.139
+
+La activación de UFW también indicó que quedaba habilitado al arranque.
